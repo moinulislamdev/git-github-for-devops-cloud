@@ -1,0 +1,213 @@
+Level 1: Git Installation & Version
+
+git --version
+git -v
+sudo apt update
+sudo apt install git
+
+
+
+Level 2: Git Configuration
+
+git config --global user.name "github username"
+git config --global user.email "github useremail"
+git config --global core.editor "vim"
+git config --global core.editor "nano"
+
+# Configuration check:
+git config --list
+git config --global user.name
+git config --global user.email
+
+# Configuration edit/remove:
+git config --global --edit
+git config --global --unset user.name
+
+
+
+Level 3: Basic Linux Commands for Git
+
+pwd
+ls
+ls -a
+ls -la
+
+mkdir directory_name
+mkdir -p parent/child
+
+cd directory_name
+cd ..
+cd ~
+cd -
+
+touch file_name
+cat file_name
+
+vim file_name
+nano file_name
+
+cp file_name backup_file
+mv old_name new_name
+rm file_name
+
+
+
+Level 4: Create Local Repository
+
+mkdir directory_name
+cd directory_name
+git init
+ls -a
+git status
+
+
+
+Level 5: Working Directory & Staging
+
+touch README.md
+nano README.md
+git status
+git add README.md
+git add .
+git status
+
+# useful commands:
+git add -A
+git restore file_name
+git restore --staged file_name
+git diff                                আনস্টেজড (Unstaged) পরিবর্তন (যেগুলো এডিট করেছেন কিন্তু এখনো git add দেননি)।
+git diff --staged                       স্টেজড (Staged) পরিবর্তন (যেগুলো git add দিয়েছেন এবং কমিট হওয়ার জন্য তৈরি)।
+git diff filename.txt                   পুরো প্রজেক্টের বদলে শুধুমাত্র নির্দিষ্ট একটি ফাইলের পরিবর্তন।
+
+
+
+Level 6: Commit & History
+
+git commit -m "Add README file"
+git commit -m "Add project documentation" -m "Created the initial project README."
+git log
+git log --oneline
+git log -p
+git show                                 একদম সর্বশেষ কমিটের (Latest Commit / HEAD) বিস্তারিত তথ্য দেখাবে।
+git show <commit_id>                     পুরনো কোনো নির্দিষ্ট কমিটে কী কাজ হয়েছিল তা দেখতে
+git commit --amend
+git commit --amend --no-edit             বাদ পড়া ফাইল যুক্ত করতে চাইলে: আগে git add forgotten_file দিন, তারপর git commit --amend --no-edit লিখুন (এতে মেসেজ আগেরটাই থাকবে, শুধু ফাইলটি ওই কমিটের ভেতর ঢুকে যাবে)।
+git diff HEAD                            সর্বশেষ কমিটের (HEAD) সাথে বর্তমান ওয়ার্কিং ডিরেক্টরির সব পরিবর্তনের পার্থক্য দেখানো—তা স্টেজ করা হোক বা না হোক।
+
+
+
+Level 7: .gitignore
+
+touch .gitignore
+nano .gitignore
+git check-ignore -v file_name
+git rm --cached file_name
+
+
+
+Level 8: SSH Key Setup (GitHub)
+
+cd ~
+ssh-keygen -t ed25519 -C "github useremail@gmail.com"
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+cat ~/.ssh/id_ed25519.pub
+ssh -T git@github.com                     Connection test
+
+
+
+Level 9: Remote Repository
+
+git remote add origin ssh_url
+git remote -v
+git remote show origin
+git remote get-url origin
+git remote rename old_name new_name
+git remote remove remote_name
+
+
+
+Level 10: Branch Management
+
+git branch
+git branch -a
+git branch -r
+git branch -M main
+git branch feature/branch_name
+git switch -c feature/branch_name
+git switch main
+git branch -d feature/branch_name
+git branch -D feature/branch_name
+
+
+
+Level 11: Push & Pull
+
+git push -u origin main                     প্রথমবার GitHub-এ push
+git push
+git fetch origin                            GitHub থেকে changes নেওয়া
+git pull --ff-only origin main
+git fetch                                   শুধু fetch
+git fetch --all
+git log --oneline main..origin/main         Remote branch-এর সঙ্গে compare
+git diff main origin/main
+
+
+
+Level 12: Clone Repository
+
+git clone git@github.com:username/repository.git
+git clone git@github.com:username/repository.git my-project             নির্দিষ্ট folder name দিয়ে
+
+
+
+Level 13: Merge & Rebase
+
+# Merge another branch
+git merge feature/branch_name
+# Create merge commit
+git merge --no-ff feature/branch_name
+# Squash merge
+git merge --squash feature/branch_name
+# Rebase
+git rebase main
+# Abort merge
+git merge --abort
+# Abort rebase
+git rebase --abort
+# Continue rebase
+git rebase --continue
+
+
+
+Level 14: Undo & Recovery
+
+# Discard unstaged changes
+git restore file_name
+# Unstage file
+git restore --staged file_name
+# Revert a commit safely
+git revert commit_id
+# Reset to previous commit
+git reset --soft HEAD~1
+git reset --mixed HEAD~1
+git reset --hard HEAD~1
+# Check previous HEAD history
+git reflog
+
+
+
+Level 15: Git Stash
+
+git stash
+git stash push -m "Work in progress"
+git stash -u
+
+git stash list
+git stash show -p
+
+git stash apply
+git stash pop
+
+git stash drop
+git stash clear
