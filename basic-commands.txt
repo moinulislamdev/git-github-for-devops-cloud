@@ -171,6 +171,8 @@ git merge --no-ff feature/branch_name
 git merge --squash feature/branch_name
 # Rebase
 git rebase main
+# Specific commit merge
+git cherry-pick <commit_id>
 # Abort merge
 git merge --abort
 # Abort rebase
